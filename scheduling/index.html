@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container card">
+        <h1>CPU Scheduling Simulator</h1>
+        
+        <div class="input-section">
+            <div class="form-group">
+                <label for="pid">Process ID</label>
+                <input type="text" id="pid" placeholder="e.g., P1">
+            </div>
+            <div class="form-group">
+                <label for="at">Arrival Time</label>
+                <input type="number" id="at" min="0" placeholder="0">
+            </div>
+            <div class="form-group">
+                <label for="bt">Burst Time</label>
+                <input type="number" id="bt" min="1" placeholder="1">
+            </div>
+            <div class="form-group" id="priority-group" style="display: none;">
+                <label for="priority">Priority</label>
+                <input type="number" id="priority" min="1" placeholder="1 (Lowest number = Highest Priority)">
+            </div>
+            <button class="btn btn-primary" id="add-btn">Add Process</button>
+        </div>
+
+        <div class="controls-section">
+            <div class="form-group">
+                <label for="algo">Algorithm</label>
+                <select id="algo">
+                    <option value="fcfs">FCFS (First Come First Serve)</option>
+                    <option value="sjf">SJF (Shortest Job First - Non-Preemptive)</option>
+                    <option value="priority">Priority Scheduling (Non-Preemptive)</option>
+                </select>
+            </div>
+            <button class="btn btn-success" id="simulate-btn">Simulate</button>
+            <button class="btn btn-danger" id="reset-btn">Reset</button>
+        </div>
+        
+        <div class="info-note" id="priority-note" style="display: none;">
+            * Lower priority number means higher priority. Processes with the same priority who arrive first are executed first.
+        </div>
+
+        <div class="table-container">
+            <h3>Added Processes</h3>
+            <table id="input-table">
+                <thead>
+                    <tr>
+                        <th>Process ID</th>
+                        <th>Arrival Time</th>
+                        <th>Burst Time</th>
+                        <th id="th-priority" style="display: none;">Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Empty initially, rows will be added dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="results-section" id="results-section" style="display: none;">
+            <h3>Gantt Chart</h3>
+            <div class="gantt-chart" id="gantt-chart"></div>
+            
+            <h3>Simulation Results</h3>
+            <div class="table-container">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Completion Time</th>
+                            <th>Turnaround Time</th>
+                            <th>Waiting Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Results initially empty -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="metrics">
+                <div class="metric-card">
+                    <h4>Average Turnaround Time</h4>
+                    <p id="avg-tat">0.00</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Average Waiting Time</h4>
+                    <p id="avg-wt">0.00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
